@@ -1,0 +1,90 @@
+{
+  "racks": {
+    "rack-a": {
+      "sensor": "shock-a",
+      "positions": [
+        "base",
+        "mid",
+        "top"
+      ]
+    },
+    "rack-b": {
+      "sensor": "shock-b",
+      "positions": [
+        "base",
+        "top"
+      ]
+    }
+  },
+  "productRules": {
+    "module-K": {
+      "suspectAtG": 10,
+      "minDurationMs": 34,
+      "orientation": [
+        "vertical"
+      ],
+      "boxes": [
+        "K12",
+        "K6"
+      ]
+    },
+    "module-L": {
+      "suspectAtG": 15,
+      "minDurationMs": 40,
+      "orientation": [
+        "vertical",
+        "side"
+      ],
+      "boxes": [
+        "L4"
+      ]
+    }
+  },
+  "pallets": {
+    "tray-a": {
+      "product": "module-K",
+      "boxes": 13,
+      "case": "K12"
+    },
+    "tray-b": {
+      "product": "module-L",
+      "boxes": 5,
+      "case": "L4"
+    },
+    "tray-c": {
+      "product": "module-K",
+      "boxes": 5,
+      "case": "K6"
+    },
+    "spare-k": {
+      "product": "module-K",
+      "boxes": 12,
+      "case": "K12",
+      "location": "reserve"
+    }
+  },
+  "workOrders": {
+    "line-A": {
+      "product": "module-K",
+      "cases": [
+        "K12"
+      ],
+      "boxes": 8,
+      "needByMs": 98000
+    },
+    "line-B": {
+      "product": "module-K",
+      "cases": [
+        "K6",
+        "K12"
+      ],
+      "boxes": 5,
+      "needByMs": 120000
+    }
+  },
+  "policy": {
+    "reserveBoxes": {
+      "module-K": 4
+    }
+  }
+}
