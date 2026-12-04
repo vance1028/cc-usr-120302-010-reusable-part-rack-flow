@@ -77,137 +77,187 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          27,
+          "B-signs-P1-later-delivery",
+          "B",
+          "P1",
+          [
+            32,
+            34
+          ]
+        ],
+        [
+          27,
+          "B-authorizes-reservation-transfer",
+          "B",
+          "P2",
+          "A"
+        ],
+        [
+          28,
+          "A-actual-intake-and-scan",
+          "RA",
+          "P2"
+        ],
+        [
+          29,
+          "A-unpack-and-clear-dock",
+          "RA",
+          "P2"
+        ],
+        [
+          32,
+          "B-actual-intake-and-scan",
+          "RB",
+          "P1"
+        ],
+        [
+          33,
+          "B-unpack-and-clear-dock",
+          "RB",
+          "P1"
+        ],
+        [
+          34,
+          "C-actual-intake",
+          "RA",
+          "P3"
+        ]
+      ],
+      "expected": "先获得 B 签新约和释放同意才可用 P2 给 A；B 待 P1 实测清放再领，C 保证用已空且相容的位置领 P3。"
+    },
+    {
+      "observed": [
+        [
+          28,
+          "B-actual-intake-and-scan",
+          "RB",
+          "P2"
+        ],
+        [
+          29,
+          "B-unpack-and-clear-dock",
+          "RB",
+          "P2"
+        ],
+        [
+          29,
+          "A-signs-later-delivery",
+          "A",
+          "P3",
+          [
+            31,
+            34
+          ]
+        ],
+        [
+          31,
+          "A-actual-intake-and-scan",
+          "RA",
+          "P3"
+        ],
+        [
+          32,
+          "A-unpack-and-clear-dock",
+          "RA",
+          "P3"
+        ],
+        [
+          34,
+          "C-actual-intake",
+          "RB",
+          "P1"
+        ]
+      ],
+      "expected": "B 原约实领 P2，P3 的实卸及验收来不及在原约给 A，须改时。清点后 C 才领取 P1。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "P1": {
+      "fit": [
+        "A",
+        "B"
+      ],
+      "clearAt": 32,
+      "heldUnderInvestigationUntilClear": true
+    },
+    "P2": {
+      "fit": [
+        "A",
+        "B"
+      ],
+      "reservedFor": "B",
+      "onlyBefore30ForA": true,
+      "canTransferAfterBSign": true
+    },
+    "P3": {
+      "actualUnloadAt": 30,
+      "earliestVerifiedAt": 31,
+      "fit": [
+        "A"
+      ]
+    },
+    "A": {
+      "deadline": 30,
+      "receivingDock": "RA",
+      "canRebookTo": [
+        31,
+        34
+      ]
+    },
+    "B": {
+      "deadline": 30,
+      "receivingDock": "RB",
+      "canRebookTo": [
+        32,
+        34
+      ],
+      "alternative": "P1 once cleared"
+    },
+    "C": {
+      "needsActualRackFree": true,
+      "arrives": 34,
+      "fit": [
+        "RA",
+        "RB"
+      ]
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 27,
-        "kind": "source-accepted-substitution",
-        "order": "A",
-        "pallet": "P2"
-      },
-      {
-        "at": 27,
-        "kind": "actual-reservation-transfer-consent",
-        "order": "B",
-        "pallet": "P2",
-        "to": "A",
-        "through": 34
-      },
-      {
-        "at": 28,
-        "kind": "substitute-received",
-        "order": "A",
-        "pallet": "P2"
-      },
-      {
-        "at": 29,
-        "kind": "holdover-accepted",
-        "order": "B",
-        "latest": 34
-      },
-      {
-        "at": 31,
-        "kind": "inspection-finished",
-        "pallet": "P1",
-        "result": "allowed"
-      },
-      {
-        "at": 31,
-        "kind": "substitute-approved",
-        "order": "B",
-        "pallet": "P1"
-      },
-      {
-        "at": 31,
-        "kind": "unloaded",
-        "pallet": "P3",
-        "location": "line-staging"
-      },
-      {
-        "at": 32,
-        "kind": "substitute-received",
-        "order": "B",
-        "pallet": "P1"
-      },
-      {
-        "at": 32,
-        "kind": "layer-inspected",
-        "rack": "RM",
-        "layer": 2,
-        "pallet": "P1",
-        "units": 4,
-        "status": "certified"
-      },
-      {
-        "at": 33,
-        "kind": "rack-return-request",
-        "rack": "RM",
-        "actualEmptyCheck": true
-      },
-      {
-        "at": 34,
-        "kind": "next-material-request",
-        "order": "C",
-        "needs": 4
-      }
+      30,
+      "P3-actual-unload",
+      "line",
+      "P3"
     ],
     [
-      {
-        "at": 28,
-        "kind": "substitute-received",
-        "order": "B",
-        "pallet": "P2"
-      },
-      {
-        "at": 30,
-        "kind": "unloaded",
-        "pallet": "P3",
-        "location": "line-staging"
-      },
-      {
-        "at": 30,
-        "kind": "station-fit-confirmed",
-        "order": "A",
-        "pallet": "P3"
-      },
-      {
-        "at": 31,
-        "kind": "substitute-received",
-        "order": "A",
-        "pallet": "P3"
-      },
-      {
-        "at": 31,
-        "kind": "unloaded",
-        "pallet": "P3",
-        "location": "line-staging"
-      },
-      {
-        "at": 32,
-        "kind": "inspection-finished",
-        "pallet": "P1",
-        "result": "allowed"
-      },
-      {
-        "at": 32,
-        "kind": "layer-inspected",
-        "rack": "RM",
-        "layer": 2,
-        "pallet": "P1",
-        "units": 4,
-        "status": "certified"
-      },
-      {
-        "at": 33,
-        "kind": "rack-return-request",
-        "rack": "RM",
-        "actualEmptyCheck": true
-      },
-      {
-        "at": 34,
-        "kind": "next-material-request",
-        "order": "C",
-        "needs": 4
-      }
+      31,
+      "P3-approved-packing-for-A",
+      "line",
+      "P3"
+    ],
+    [
+      32,
+      "P1-clear-and-count-actual",
+      "inspection",
+      "P1",
+      4
+    ],
+    [
+      33,
+      "rack-empty-actual-check",
+      "line",
+      "RM"
+    ],
+    [
+      34,
+      "next-request",
+      "C",
+      "line"
     ]
-  ]
+  ],
+  "sampleFormat": "同一组合成时钟。每条办理分别接收共同前序及 commonFollowup，数组为时间、动作、来源、对象、可选证据。"
 }
