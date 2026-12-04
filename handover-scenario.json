@@ -4,7 +4,10 @@
     {
       "id": "P1",
       "pack": "sealed",
-      "state": "await-inspection"
+      "state": "await-inspection",
+      "rack": "RM",
+      "layer": 2,
+      "units": 4
     },
     {
       "id": "P2",
@@ -35,7 +38,9 @@
       "deadline": 30,
       "signedAlternative": [
         "P2"
-      ]
+      ],
+      "reservedPallet": "P2",
+      "mayAcceptTransferredWithConsent": true
     }
   ],
   "before": [
@@ -74,6 +79,20 @@
   "branches": [
     [
       {
+        "at": 27,
+        "kind": "source-accepted-substitution",
+        "order": "A",
+        "pallet": "P2"
+      },
+      {
+        "at": 27,
+        "kind": "actual-reservation-transfer-consent",
+        "order": "B",
+        "pallet": "P2",
+        "to": "A",
+        "through": 34
+      },
+      {
         "at": 28,
         "kind": "substitute-received",
         "order": "A",
@@ -98,10 +117,37 @@
         "pallet": "P1"
       },
       {
+        "at": 31,
+        "kind": "unloaded",
+        "pallet": "P3",
+        "location": "line-staging"
+      },
+      {
         "at": 32,
         "kind": "substitute-received",
         "order": "B",
         "pallet": "P1"
+      },
+      {
+        "at": 32,
+        "kind": "layer-inspected",
+        "rack": "RM",
+        "layer": 2,
+        "pallet": "P1",
+        "units": 4,
+        "status": "certified"
+      },
+      {
+        "at": 33,
+        "kind": "rack-return-request",
+        "rack": "RM",
+        "actualEmptyCheck": true
+      },
+      {
+        "at": 34,
+        "kind": "next-material-request",
+        "order": "C",
+        "needs": 4
       }
     ],
     [
@@ -130,10 +176,37 @@
         "pallet": "P3"
       },
       {
+        "at": 31,
+        "kind": "unloaded",
+        "pallet": "P3",
+        "location": "line-staging"
+      },
+      {
         "at": 32,
         "kind": "inspection-finished",
         "pallet": "P1",
         "result": "allowed"
+      },
+      {
+        "at": 32,
+        "kind": "layer-inspected",
+        "rack": "RM",
+        "layer": 2,
+        "pallet": "P1",
+        "units": 4,
+        "status": "certified"
+      },
+      {
+        "at": 33,
+        "kind": "rack-return-request",
+        "rack": "RM",
+        "actualEmptyCheck": true
+      },
+      {
+        "at": 34,
+        "kind": "next-material-request",
+        "order": "C",
+        "needs": 4
       }
     ]
   ]
