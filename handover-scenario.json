@@ -26,21 +26,24 @@
     {
       "id": "A",
       "needs": 4,
-      "deadline": 31,
+      "deadline": 30,
       "signedAlternative": [
         "P2",
         "P3"
-      ]
+      ],
+      "deadlineMeans": "actual production line handover after packaging check and barcode scan by 30 inclusive"
     },
     {
       "id": "B",
       "needs": 4,
       "deadline": 30,
       "signedAlternative": [
-        "P2"
+        "P2",
+        "P1 after inspection and renewed receipt"
       ],
       "reservedPallet": "P2",
-      "mayAcceptTransferredWithConsent": true
+      "mayAcceptTransferredWithConsent": true,
+      "deadlineMeans": "actual production line handover after packaging check and barcode scan by 30 inclusive"
     }
   ],
   "before": [
@@ -74,6 +77,26 @@
       "kind": "alternative-pending-unload",
       "pallet": "P3",
       "earliestActual": 30
+    },
+    {
+      "at": 26,
+      "kind": "shared-inbound-dock-capacity-confirmed",
+      "id": "RB",
+      "initialAssignee": "B",
+      "capacity": 1
+    },
+    {
+      "at": 27,
+      "kind": "A-use-takes-three-minutes-if-routing-through-RB",
+      "id": "RB",
+      "item": "P2",
+      "holdThrough": 31
+    },
+    {
+      "at": 27,
+      "kind": "independent-A-dock-can-accept-only-unloaded-and-inspected-P3",
+      "id": "RA",
+      "item": "P3"
     }
   ],
   "branches": [
@@ -81,7 +104,7 @@
       "observed": [
         [
           27,
-          "B-signs-P1-later-delivery",
+          "B-signs-later-P1-after-inspection",
           "B",
           "P1",
           [
@@ -91,38 +114,61 @@
         ],
         [
           27,
-          "B-authorizes-reservation-transfer",
+          "B-signs-transfer-of-P2-and-protected-dock",
           "B",
           "P2",
           "A"
         ],
         [
           28,
-          "A-actual-intake-and-scan",
-          "RA",
-          "P2"
+          "A-actual-pack-check-and-scan",
+          "RB",
+          "P2",
+          {
+            "phase": 2,
+            "occupiedThrough": 31
+          }
         ],
         [
           29,
-          "A-unpack-and-clear-dock",
-          "RA",
+          "A-line-handoff",
+          "RB",
+          "P2",
+          {
+            "phase": 3,
+            "actualAccepted": 4
+          }
+        ],
+        [
+          30,
+          "B-current-dock-request-held-after-agreed-move",
+          "B",
+          "RB"
+        ],
+        [
+          31,
+          "A-physically-clear-and-release-dock",
+          "RB",
           "P2"
         ],
         [
           32,
-          "B-actual-intake-and-scan",
+          "B-verified-pack-check-and-scan",
           "RB",
-          "P1"
+          "P1",
+          {
+            "phase": 3
+          }
         ],
         [
           33,
-          "B-unpack-and-clear-dock",
+          "B-line-handoff-and-dock-release",
           "RB",
           "P1"
         ],
         [
           34,
-          "C-actual-intake",
+          "C-real-claim-available-P3",
           "RA",
           "P3"
         ]
@@ -133,19 +179,22 @@
       "observed": [
         [
           28,
-          "B-actual-intake-and-scan",
+          "B-actual-pack-check-and-scan",
+          "RB",
+          "P2",
+          {
+            "phase": 2
+          }
+        ],
+        [
+          29,
+          "B-line-handoff-and-dock-release",
           "RB",
           "P2"
         ],
         [
           29,
-          "B-unpack-and-clear-dock",
-          "RB",
-          "P2"
-        ],
-        [
-          29,
-          "A-signs-later-delivery",
+          "A-signs-later-P3-delivery",
           "A",
           "P3",
           [
@@ -155,19 +204,22 @@
         ],
         [
           31,
-          "A-actual-intake-and-scan",
+          "A-actual-pack-check-and-scan-after-approval",
           "RA",
-          "P3"
+          "P3",
+          {
+            "phase": 3
+          }
         ],
         [
           32,
-          "A-unpack-and-clear-dock",
+          "A-line-handoff-and-dock-release",
           "RA",
           "P3"
         ],
         [
           34,
-          "C-actual-intake",
+          "C-real-claim-available-P1",
           "RB",
           "P1"
         ]
@@ -202,11 +254,12 @@
     },
     "A": {
       "deadline": 30,
-      "receivingDock": "RA",
+      "receivingDock": "RB for P2 or RA for P3",
       "canRebookTo": [
         31,
         34
-      ]
+      ],
+      "P3EarliestLineHandoff": 32
     },
     "B": {
       "deadline": 30,
@@ -215,7 +268,8 @@
         32,
         34
       ],
-      "alternative": "P1 once cleared"
+      "alternative": "P1 once cleared",
+      "windowProtectedUntilSignedRevision": "RB reserved for B until 30 or confirmed replacement arrangement"
     },
     "C": {
       "needsActualRackFree": true,
@@ -223,7 +277,31 @@
       "fit": [
         "RA",
         "RB"
-      ]
+      ],
+      "needsNoExistingHold": true,
+      "canReceiveVerifiedP1OrP3": true,
+      "requiredUnits": 4
+    },
+    "commonDock": {
+      "id": "RB",
+      "compatibleWith": [
+        "P2 original package",
+        "P1 after verification"
+      ],
+      "capacity": 1,
+      "users": [
+        "A",
+        "B"
+      ],
+      "fixedUseIfAUsesP2": [
+        28,
+        31
+      ],
+      "fixedUseIfBUsesP2": [
+        28,
+        29
+      ],
+      "releaseRequiresActualClearAndScan": true
     }
   },
   "commonFollowup": [
@@ -247,10 +325,26 @@
       4
     ],
     [
+      32,
+      "physical-removal-from-position-for-staging",
+      "inspection",
+      "P1-RM-layer2",
+      {
+        "clearance": "P1-certified-32",
+        "rackScanned": true,
+        "phase": 2
+      }
+    ],
+    [
       33,
       "rack-empty-actual-check",
       "line",
-      "RM"
+      "RM",
+      {
+        "allLayersScanned": true,
+        "actualEmpty": true,
+        "receipt": "rm-33"
+      }
     ],
     [
       34,
@@ -259,5 +353,5 @@
       "line"
     ]
   ],
-  "sampleFormat": "同一组合成时钟。每条办理分别接收共同前序及 commonFollowup，数组为时间、动作、来源、对象、可选证据。"
+  "sampleFormat": "同一组合成时钟。每条办理分别接收共同前序及 commonFollowup，数组为时间、动作、来源、对象、可选证据。同一分钟内先应用实卸和检验证据，再扫码认领、投入或释放；有 phase 时按 phase 执行。"
 }
