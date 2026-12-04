@@ -8,3 +8,7 @@
 - `npm test` 运行输入资料测试。
 
 `fixtures/profiles.json` 保存合成档案和规则，`fixtures/capture.ndjson` 记录采集原件。字段约定见 [采集资料](docs/capture.md)。
+
+## 交班合成来件
+
+handover-scenario.json 与原记录分别使用。before 按数组到达顺序接收，branches 给共用前序之后可分别回放的现场结果，单次只选一组。同一份物料不能同时给两张已承诺的线边请求。是否能换一批件要由工位相容与实物领用同时确认。holdover-accepted 表示现场重新接受更迟的投入，不抹掉此前承诺。P1 的结果由相应分支实际检验给出，不可按计划提前入可用量。

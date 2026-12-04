@@ -1,0 +1,140 @@
+{
+  "clock": "synthetic minutes",
+  "pallets": [
+    {
+      "id": "P1",
+      "pack": "sealed",
+      "state": "await-inspection"
+    },
+    {
+      "id": "P2",
+      "pack": "sealed",
+      "state": "certified",
+      "units": 4
+    },
+    {
+      "id": "P3",
+      "pack": "sealed",
+      "state": "alternative",
+      "units": 4
+    }
+  ],
+  "work": [
+    {
+      "id": "A",
+      "needs": 4,
+      "deadline": 31,
+      "signedAlternative": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "B",
+      "needs": 4,
+      "deadline": 30,
+      "signedAlternative": [
+        "P2"
+      ]
+    }
+  ],
+  "before": [
+    {
+      "at": 25,
+      "kind": "stress-observed",
+      "rack": "RM",
+      "possiblePallets": [
+        "P1"
+      ]
+    },
+    {
+      "at": 26,
+      "kind": "replacement-needed",
+      "order": "A"
+    },
+    {
+      "at": 26,
+      "kind": "station-fit-confirmed",
+      "order": "A",
+      "pallet": "P2"
+    },
+    {
+      "at": 26,
+      "kind": "station-fit-confirmed",
+      "order": "B",
+      "pallet": "P2"
+    },
+    {
+      "at": 27,
+      "kind": "alternative-pending-unload",
+      "pallet": "P3",
+      "earliestActual": 30
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 28,
+        "kind": "substitute-received",
+        "order": "A",
+        "pallet": "P2"
+      },
+      {
+        "at": 29,
+        "kind": "holdover-accepted",
+        "order": "B",
+        "latest": 34
+      },
+      {
+        "at": 31,
+        "kind": "inspection-finished",
+        "pallet": "P1",
+        "result": "allowed"
+      },
+      {
+        "at": 31,
+        "kind": "substitute-approved",
+        "order": "B",
+        "pallet": "P1"
+      },
+      {
+        "at": 32,
+        "kind": "substitute-received",
+        "order": "B",
+        "pallet": "P1"
+      }
+    ],
+    [
+      {
+        "at": 28,
+        "kind": "substitute-received",
+        "order": "B",
+        "pallet": "P2"
+      },
+      {
+        "at": 30,
+        "kind": "unloaded",
+        "pallet": "P3",
+        "location": "line-staging"
+      },
+      {
+        "at": 30,
+        "kind": "station-fit-confirmed",
+        "order": "A",
+        "pallet": "P3"
+      },
+      {
+        "at": 31,
+        "kind": "substitute-received",
+        "order": "A",
+        "pallet": "P3"
+      },
+      {
+        "at": 32,
+        "kind": "inspection-finished",
+        "pallet": "P1",
+        "result": "allowed"
+      }
+    ]
+  ]
+}
